@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portofolio - Kemas Adirangga Nayar</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+      background-size: 400% 400%;
+      animation: gradientAnimation 15s ease infinite;
+      color: #e0e0e0;
+      line-height: 1.7;
+    }
+
+    @keyframes gradientAnimation {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    header {
+      background: rgba(0, 0, 0, 0.8);
+      padding: 60px 20px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+      transform: rotate(45deg);
+      animation: sparkle 10s infinite linear;
+    }
+
+    @keyframes sparkle {
+      0% { transform: rotate(0deg); opacity: 0.8; }
+      50% { transform: rotate(180deg); opacity: 0.6; }
+      100% { transform: rotate(360deg); opacity: 0.8; }
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 4em;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+      color: #f0f0f0;
+    }
+
+    header p {
+      font-size: 1.5em;
+      font-weight: 300;
+      color: #c0c0c0;
+      margin-top: 10px;
+    }
+
+    nav {
+      background: rgba(0, 0, 0, 0.9);
+      text-align: center;
+      padding: 15px 0;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    nav a {
+      color: #ffcc70;
+      text-decoration: none;
+      padding: 10px 20px;
+      margin: 0 10px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      border-radius: 5px;
+    }
+
+    nav a:hover {
+      background-color: #ffcc70;
+      color: #1a2a6c;
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(255, 204, 112, 0.4);
+    }
+
+    section {
+      padding: 40px 20px;
+      max-width: 900px;
+      margin: 30px auto;
+      background: rgba(0, 0, 0, 0.6);
+      border-radius: 15px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.7);
+      transition: transform 0.3s ease-in-out;
+    }
+
+    section:hover {
+      transform: translateY(-5px);
+    }
+
+    h2 {
+      border-bottom: 3px solid #ffcc70;
+      padding-bottom: 10px;
+      margin-bottom: 30px;
+      color: #ffcc70;
+      font-size: 2.5em;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    p {
+      margin-bottom: 15px;
+      color: #d0d0d0;
+    }
+
+    strong {
+      color: #ffcc70;
+    }
+
+    em {
+      color: #a0e0ff;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    ul li {
+      background: rgba(255, 255, 255, 0.1);
+      margin: 12px 0;
+      padding: 15px;
+      border-radius: 10px;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+    }
+
+    ul li:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateX(10px);
+    }
+
+    ul li i {
+      margin-right: 15px;
+      color: #ffcc70;
+      font-size: 1.5em;
+    }
+
+    /* --- PERUBAHAN CSS BIODATA DIMULAI DI SINI --- */
+    .biodata-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .biodata-image {
+      flex-shrink: 0;
+      text-align: center;
+    }
+
+    .biodata-image img {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 6px solid #ffcc70;
+      box-shadow: 0 0 25px rgba(255, 204, 112, 0.6);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+    
+    .biodata-image img:hover {
+      transform: scale(1.05) rotate(4deg);
+      box-shadow: 0 0 35px rgba(160, 224, 255, 0.7);
+    }
+
+    .biodata-info {
+      flex: 1;
+      min-width: 300px; /* Mencegah teks menjadi terlalu sempit saat wrapping */
+    }
+
+    .biodata-info p {
+      margin: 12px 0;
+      font-size: 1.1em;
+      background: rgba(255, 255, 255, 0.07);
+      padding: 12px 15px;
+      border-radius: 8px;
+      border-left: 4px solid #ffcc70;
+    }
+    /* --- PERUBAHAN CSS BIODATA SELESAI DI SINI --- */
+
+
+    footer {
+      text-align: center;
+      padding: 30px 15px;
+      background: rgba(0, 0, 0, 0.9);
+      margin-top: 40px;
+      color: #d0d0d0;
+      border-top: 2px solid #ffcc70;
+      box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    footer p {
+      margin: 5px 0;
+    }
+
+    .social-links {
+      margin-top: 20px;
+    }
+
+    .social-links a {
+      color: #ffcc70;
+      margin: 0 15px;
+      font-size: 1.8em;
+      transition: color 0.3s ease, transform 0.3s ease;
+    }
+
+    .social-links a:hover {
+      color: #a0e0ff;
+      transform: scale(1.2);
+    }
+
+    @media (max-width: 768px) {
+      header h1 { font-size: 3em; }
+      header p { font-size: 1.2em; }
+      nav a { display: block; margin: 5px auto; padding: 10px 15px; }
+      h2 { font-size: 2em; }
+      
+      /* --- PENYESUAIAN BIODATA UNTUK MOBILE --- */
+      .biodata-container {
+        flex-direction: column;
+        gap: 25px;
+      }
+      .biodata-info {
+        text-align: center;
+      }
+      .biodata-info p {
+        border-left: none;
+        border-bottom: 2px solid #ffcc70;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      header h1 { font-size: 2.5em; }
+      header p { font-size: 1em; }
+      section { margin: 20px auto; padding: 20px 15px; }
+      h2 { font-size: 1.8em; }
+      .social-links a { font-size: 1.5em; margin: 0 10px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>About Me</h1>
+    <p>Kemas Adirangga Nayar</p>
+  </header>
+
+  <nav>
+    <a href="#perkenalan-diri">Perkenalan Diri</a>
+    <a href="#biodata">Biodata</a>
+    <a href="#lomba">Lomba</a>
+    <a href="#kepanitiaan">Kepanitiaan</a>
+  </nav>
+  
+  <section id="perkenalan-diri">
+    <h2>Perkenalan Diri</h2>
+    <p>Halo! Nama saya <strong>Kemas Adirangga Nayar</strong>, mahasiswa <strong>Ilmu Komputer angkatan 61 IPB University</strong>.</p>
+    <p>Saya berasal dari proxy <strong>DeMorgan</strong> dengan NIM <strong>M0403241043</strong>.</p>
+    <p>Saya memiliki minat besar di bidang teknologi, pemrograman, serta pengembangan diri melalui organisasi dan kepanitiaan.</p>
+    <p>Selama perjalanan saya, saya pernah berprestasi dalam <em>Lomba Gitar Solo FLS2N tingkat Provinsi (Kalimantan Tengah)</em>, serta aktif di berbagai kepanitiaan seperti <em>Divisi Produksi Inaugurasi MAX!! 21 Sonara</em>, <em>Divisi Doa Ibadah KATA 2025 IPB</em>, dan <em>Divisi UXToday ITToday 2025</em>.</p>
+    <p>Saya berharap bisa terus berkembang sebagai mahasiswa Ilmu Komputer, tidak hanya dalam bidang akademik, tetapi juga dalam soft skill, organisasi, dan karya nyata yang bermanfaat.</p>
+  </section>
+
+  <section id="biodata">
+    <h2>Biodata</h2>
+    <div class="biodata-container">
+      <div class="biodata-image">
+        <img src="foto_kemas.jpg" alt="Foto Kemas Adirangga Nayar">
+      </div>
+      <div class="biodata-info">
+        <p><strong>Nama:</strong> Kemas Adirangga Nayar</p>
+        <p><strong>TTL:</strong> Palangkaraya, Kalimantan Tengah / 20 Agustus 2006</p>
+        <p><strong>Kampus:</strong> IPB University</p>
+        <p><strong>Program Studi:</strong> Ilmu Komputer</p>
+        <p><strong>Proxy:</strong> DeMorgan</p>
+        <p><strong>NIM:</strong> M0403241043</p>
+      </div>
+    </div>
+  </section>
+  <section id="lomba">
+    <h2>Lomba</h2>
+    <ul>
+      <li><i class="fas fa-trophy"></i> Juara 10 Lomba Gitar Solo FLS2N Tingkat Provinsi Kalimantan Tengah</li>
+    </ul>
+  </section>
+
+  <section id="kepanitiaan">
+    <h2>Kepanitiaan</h2>
+    <ul>
+      <li><i class="fas fa-users"></i> Divisi Produksi Inaugurasi MAX!!21 Sonara</li>
+      <li><i class="fas fa-hands-helping"></i> Divisi Doa Ibadah KATA 2025 IPB</li>
+      <li><i class="fas fa-laptop-code"></i> Divisi UXToday ITToday 2025</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Kemas Adirangga Nayar | IPB University</p>
+    <p>Temukan saya di:</p>
+    <div class="social-links">
+      <a href="https://instagram.com/xjustkms" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+      <a href="https://github.com/adira-web" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+      <a href="https://www.linkedin.com/in/kemas-adirangga-nayar-055a98323/" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+    </div>
+  </footer>
+</body>
+</html>
